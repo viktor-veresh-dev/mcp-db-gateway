@@ -64,6 +64,10 @@ export const TOOL_TABLE_NAME_PARAM = "table_name";
 /** Regex that a table name must match to be safe to interpolate */
 export const SAFE_TABLE_NAME_PATTERN = /^[a-zA-Z_][a-zA-Z0-9_]{0,62}$/;
 
+/** Authentication error messages */
+export const AUTH_ERROR_MISSING_KEY = "API key is missing";
+export const AUTH_ERROR_INVALID_KEY = "Invalid API key";
+
 /** SQL validation error messages — returned inside ValidationResult.errors[] */
 export const SQL_ERROR_EMPTY = "SQL query must not be empty";
 export const SQL_ERROR_TOO_LONG = `SQL query exceeds the maximum allowed length of ${MAX_QUERY_LENGTH} characters`;
