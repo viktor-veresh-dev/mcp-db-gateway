@@ -86,6 +86,15 @@ export const SQL_ERROR_COMMENT_INJECTION = "SQL comments are not allowed (-- and
 export const SQL_ERROR_MULTI_STATEMENT = "Multi-statement queries are not allowed (semicolons are blocked)";
 export const SQL_ERROR_BLOCKED_KEYWORD_PREFIX = "SQL keyword is not permitted:";
 
+/** Transport mode CLI flags — read from process.argv in src/index.ts */
+export const TRANSPORT_MODE_STDIO = "--stdio";
+export const TRANSPORT_MODE_SSE = "--sse";
+
+/** HTTP endpoint paths — SSE transport and health check */
+export const HEALTH_ENDPOINT_PATH = "/health";
+export const SSE_ENDPOINT_PATH = "/sse";
+export const MESSAGES_ENDPOINT_PATH = "/messages";
+
 /** Domain error codes — used by ToolError subclasses */
 export const ERROR_CODE_TOOL = "TOOL_ERROR";
 export const ERROR_CODE_VALIDATION = "VALIDATION_ERROR";
