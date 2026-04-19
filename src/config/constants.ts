@@ -1,0 +1,65 @@
+// src/config/constants.ts
+
+/**
+ * Central constants file for mcp-db-gateway.
+ * Every magic number or string used across the codebase must live here.
+ * No inline literals are permitted in business logic.
+ */
+
+/** MCP server identity */
+export const SERVER_NAME = "mcp-db-gateway";
+export const SERVER_VERSION = "1.0.0";
+
+/** Networking */
+export const DEFAULT_PORT = 3100;
+export const DEFAULT_DB_PORT = 5432;
+
+/** Query constraints */
+export const MAX_QUERY_LENGTH = 5000;
+export const MAX_RESULT_ROWS = 500;
+
+/** Rate limiting — sliding window */
+export const RATE_LIMIT_WINDOW_MS = 60_000;
+export const RATE_LIMIT_MAX_REQUESTS = 30;
+
+/** Database connection pool */
+export const CONNECTION_POOL_MIN = 2;
+export const CONNECTION_POOL_MAX = 10;
+
+/** Timeouts */
+export const QUERY_TIMEOUT_MS = 15_000;
+export const HEALTH_CHECK_INTERVAL_MS = 30_000;
+
+/** SQL allow-list: only these statement types pass through the read-only tool */
+export const ALLOWED_QUERY_TYPES = ["SELECT", "WITH"] as const;
+
+/**
+ * SQL block-list: any query whose first meaningful token matches one of these
+ * keywords is rejected by SqlValidator regardless of letter case.
+ */
+export const BLOCKED_SQL_KEYWORDS = [
+  "DROP",
+  "DELETE",
+  "TRUNCATE",
+  "ALTER",
+  "GRANT",
+  "REVOKE",
+  "CREATE",
+  "INSERT",
+  "UPDATE",
+  "EXEC",
+] as const;
+
+/** Log level used when NODE_ENV is not set */
+export const DEFAULT_LOG_LEVEL = "info";
+
+/** Header name clients use to pass their API key */
+export const API_KEY_HEADER = "x-api-key";
+
+/** Argument names accepted by the MCP execute tool */
+export const TOOL_SQL_PARAM = "sql";
+export const TOOL_PARAMS_PARAM = "params";
+export const TOOL_TABLE_NAME_PARAM = "table_name";
+
+/** Regex that a table name must match to be safe to interpolate */
+export const SAFE_TABLE_NAME_PATTERN = /^[a-zA-Z_][a-zA-Z0-9_]{0,62}$/;
