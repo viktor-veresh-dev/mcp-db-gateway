@@ -232,6 +232,35 @@ export class PostgresConnector implements IDatabaseConnector {
   }
 
   /**
+   * Executes a write SQL statement without a read-only transaction.
+   * Uses `SET statement_timeout` at session level for the duration of the call.
+   * Auto-commits (PostgreSQL default for single statements outside a transaction).
+   *
+   * @param sql    - Parameterised write SQL.
+   * @param params - Optional positional parameters.
+   * @throws {QueryTimeoutError}       if execution exceeds `QUERY_TIMEOUT_MS`.
+   * @throws {DatabaseConnectionError} on infrastructure failure.
+   */
+  async executeWrite(sql: string, params?: unknown[]): Promise<QueryResult> {
+    const client = await this.acquireClient();
+    const startTime = Date.now();
+
+    try {
+      await client.query(`SET statement_timeout = ${QUERY_TIMEOUT_MS}`);
+      // TYPE_UNSAFE: same rationale as executeQuery
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const pgResult = await client.query(sql, params as any[]);
+      const executionTimeMs = Date.now() - startTime;
+      this.logger.debug({ executionTimeMs, rowCount: pgResult.rowCount }, "executeWrite completed");
+      return this.buildQueryResult(pgResult, executionTimeMs);
+    } catch (error) {
+      throw this.wrapError(error, "executeWrite failed");
+    } finally {
+      client.release();
+    }
+  }
+
+  /**
    * Returns `true` if the database responds to a lightweight ping.
    */
   async isHealthy(): Promise<boolean> {

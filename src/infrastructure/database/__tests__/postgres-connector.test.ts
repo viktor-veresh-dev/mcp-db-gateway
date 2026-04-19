@@ -387,6 +387,80 @@ describe("executeQuery", () => {
   });
 });
 
+// ── executeWrite ─────────────────────────────────────────────────────────────
+
+describe("executeWrite", () => {
+  it("executeWrite_validWrite_returnsQueryResult", async () => {
+    // Arrange
+    mockClient.query
+      .mockResolvedValueOnce({}) // SET statement_timeout
+      .mockResolvedValueOnce({ rows: [], fields: [], rowCount: 1 }); // actual query
+
+    // Act
+    const result = await connector.executeWrite(
+      "INSERT INTO customers (name) VALUES ($1)",
+      ["Alice"]
+    );
+
+    // Assert
+    expect(result).toBeDefined();
+    expect(result.columns).toEqual([]);
+    expect(result.executionTimeMs).toBeGreaterThanOrEqual(0);
+  });
+
+  it("executeWrite_withParams_passesParamsToQuery", async () => {
+    // Arrange
+    mockClient.query
+      .mockResolvedValueOnce({}) // SET statement_timeout
+      .mockResolvedValueOnce({ rows: [], fields: [], rowCount: 1 });
+
+    // Act
+    await connector.executeWrite("INSERT INTO t (v) VALUES ($1)", ["x"]);
+
+    // Assert — second call to client.query is the actual SQL
+    const [actualSql, actualParams] = mockClient.query.mock.calls[1] as [string, unknown[]];
+    expect(actualSql).toBe("INSERT INTO t (v) VALUES ($1)");
+    expect(actualParams).toEqual(["x"]);
+  });
+
+  it("executeWrite_statementTimeout_throwsQueryTimeoutError", async () => {
+    // Arrange
+    mockClient.query
+      .mockResolvedValueOnce({}) // SET statement_timeout
+      .mockRejectedValueOnce(
+        Object.assign(new Error("canceling statement due to statement timeout"), { code: "57014" })
+      );
+
+    // Act & Assert
+    await expect(
+      connector.executeWrite("UPDATE customers SET name = $1", ["Bob"])
+    ).rejects.toBeInstanceOf(QueryTimeoutError);
+  });
+
+  it("executeWrite_clientAcquireFails_throwsDatabaseConnectionError", async () => {
+    // Arrange
+    vi.mocked(mockPgPool.connect).mockRejectedValueOnce(new Error("pool exhausted"));
+
+    // Act & Assert
+    await expect(
+      connector.executeWrite("INSERT INTO t VALUES (1)")
+    ).rejects.toBeInstanceOf(DatabaseConnectionError);
+  });
+
+  it("executeWrite_queryError_alwaysReleasesClient", async () => {
+    // Arrange
+    mockClient.query
+      .mockResolvedValueOnce({}) // SET statement_timeout
+      .mockRejectedValueOnce(new Error("constraint violation"));
+
+    // Act
+    await connector.executeWrite("INSERT INTO t VALUES (1)").catch(() => undefined);
+
+    // Assert — client must always be released even on failure
+    expect(mockClient.release).toHaveBeenCalledOnce();
+  });
+});
+
 // ── isHealthy ─────────────────────────────────────────────────────────────────
 
 describe("isHealthy", () => {

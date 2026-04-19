@@ -70,6 +70,18 @@ export interface IDatabaseConnector {
   executeQuery(sql: string, params?: unknown[]): Promise<QueryResult>;
 
   /**
+   * Executes a write SQL statement (INSERT, UPDATE, DELETE, etc.) outside of a
+   * read-only transaction. Only called when `ALLOW_WRITE=true` is set.
+   * Results include affected row count in `rowCount`.
+   *
+   * @param sql    - Parameterised write SQL (already validated by SqlValidator upstream).
+   * @param params - Optional positional parameters.
+   * @throws {QueryTimeoutError}       if execution exceeds `QUERY_TIMEOUT_MS`.
+   * @throws {DatabaseConnectionError} on infrastructure failure.
+   */
+  executeWrite(sql: string, params?: unknown[]): Promise<QueryResult>;
+
+  /**
    * Performs a lightweight connectivity check (e.g. `SELECT 1`).
    *
    * @returns `true` if the database responded within the health-check timeout.

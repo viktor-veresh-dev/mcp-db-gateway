@@ -64,6 +64,17 @@ export const TOOL_TABLE_NAME_PARAM = "table_name";
 /** Regex that a table name must match to be safe to interpolate */
 export const SAFE_TABLE_NAME_PATTERN = /^[a-zA-Z_][a-zA-Z0-9_]{0,62}$/;
 
+/** MCP tool names */
+export const TOOL_NAME_LIST_TABLES = "list_tables";
+export const TOOL_NAME_DESCRIBE_TABLE = "describe_table";
+export const TOOL_NAME_QUERY = "query";
+export const TOOL_NAME_EXECUTE_SQL = "execute_sql";
+
+/** Tool-level user-facing error messages */
+export const TOOL_ERROR_RATE_LIMIT = "Rate limit exceeded. Please wait before making more requests.";
+export const TOOL_ERROR_WRITE_DISABLED = "Write operations are disabled. Set ALLOW_WRITE=true to enable the execute_sql tool.";
+export const TOOL_ERROR_READ_ONLY_REQUIRED = "Only SELECT and WITH statements are permitted in the query tool.";
+
 /** Authentication error messages */
 export const AUTH_ERROR_MISSING_KEY = "API key is missing";
 export const AUTH_ERROR_INVALID_KEY = "Invalid API key";
