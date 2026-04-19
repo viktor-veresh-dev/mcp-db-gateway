@@ -63,3 +63,11 @@ export const TOOL_TABLE_NAME_PARAM = "table_name";
 
 /** Regex that a table name must match to be safe to interpolate */
 export const SAFE_TABLE_NAME_PATTERN = /^[a-zA-Z_][a-zA-Z0-9_]{0,62}$/;
+
+/** Domain error codes — used by ToolError subclasses */
+export const ERROR_CODE_TOOL = "TOOL_ERROR";
+export const ERROR_CODE_VALIDATION = "VALIDATION_ERROR";
+export const ERROR_CODE_QUERY_TIMEOUT = "QUERY_TIMEOUT";
+export const ERROR_CODE_RATE_LIMIT = "RATE_LIMIT_EXCEEDED";
+export const ERROR_CODE_AUTHENTICATION = "AUTHENTICATION_ERROR";
+export const ERROR_CODE_DATABASE_CONNECTION = "DATABASE_CONNECTION_ERROR";
