@@ -64,6 +64,13 @@ export const TOOL_TABLE_NAME_PARAM = "table_name";
 /** Regex that a table name must match to be safe to interpolate */
 export const SAFE_TABLE_NAME_PATTERN = /^[a-zA-Z_][a-zA-Z0-9_]{0,62}$/;
 
+/** SQL validation error messages — returned inside ValidationResult.errors[] */
+export const SQL_ERROR_EMPTY = "SQL query must not be empty";
+export const SQL_ERROR_TOO_LONG = `SQL query exceeds the maximum allowed length of ${MAX_QUERY_LENGTH} characters`;
+export const SQL_ERROR_COMMENT_INJECTION = "SQL comments are not allowed (-- and /* are blocked)";
+export const SQL_ERROR_MULTI_STATEMENT = "Multi-statement queries are not allowed (semicolons are blocked)";
+export const SQL_ERROR_BLOCKED_KEYWORD_PREFIX = "SQL keyword is not permitted:";
+
 /** Domain error codes — used by ToolError subclasses */
 export const ERROR_CODE_TOOL = "TOOL_ERROR";
 export const ERROR_CODE_VALIDATION = "VALIDATION_ERROR";
