@@ -5,7 +5,6 @@ dist/
 
 # ── Dependencies ──────────────────────────────────────────────────────────────
 node_modules/
-scripts/
 
 # ── Environment / secrets ─────────────────────────────────────────────────────
 .env
@@ -37,3 +36,5 @@ CONTEXT_FILE_TEMPLATE.md
 MASTER_PROMPT.md
 PRD.md
 docs/
+*.ps1
+*.txt
